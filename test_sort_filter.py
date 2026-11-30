@@ -23,7 +23,6 @@ def send_request(description, payload):
 
     print(f"\n--- {description} ---")
 
-    # Send the JSON request to the microservice
     try:
         response = requests.post(
             SERVICE_URL,
@@ -31,7 +30,6 @@ def send_request(description, payload):
             timeout=5
         )
 
-        # Receive and display the JSON response
         print(f"HTTP Status: {response.status_code}")
         print(json.dumps(response.json(), indent=4))
 
